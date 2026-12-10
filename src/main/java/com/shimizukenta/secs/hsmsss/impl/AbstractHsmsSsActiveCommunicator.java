@@ -137,7 +137,7 @@ public abstract class AbstractHsmsSsActiveCommunicator extends AbstractHsmsSsCom
 			throws IOException, InterruptedException {
 		
 		try (
-				HsmsSsAsynchronousSocketChannelFacade asyncChannel = new HsmsSsAsynchronousSocketChannelFacade(this.config, channel, this);
+				HsmsSsAsynchronousSocketChannelFacade asyncChannel = HsmsSsAsynchronousSocketChannelFacade.open(this.config, channel, this);
 				) {
 			
 			final AbstractHsmsSsSession session = this.getSession();

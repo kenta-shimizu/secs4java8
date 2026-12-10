@@ -170,7 +170,7 @@ public abstract class AbstractHsmsSsPassiveCommunicator extends AbstractHsmsSsCo
 			throws IOException, InterruptedException {
 		
 		try (
-				HsmsSsAsynchronousSocketChannelFacade asyncChannel = new HsmsSsAsynchronousSocketChannelFacade(this.config, channel, this);
+				HsmsSsAsynchronousSocketChannelFacade asyncChannel = HsmsSsAsynchronousSocketChannelFacade.open(this.config, channel, this);
 				) {
 			
 			final Collection<Callable<Void>> tasks = Arrays.asList(

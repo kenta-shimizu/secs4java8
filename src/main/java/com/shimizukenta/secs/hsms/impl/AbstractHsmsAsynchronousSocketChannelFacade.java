@@ -56,13 +56,15 @@ public abstract class AbstractHsmsAsynchronousSocketChannelFacade implements Clo
 	private final AbstractHsmsCommunicatorConfig config;
 	private final AsynchronousSocketChannel channel;
 	
-	public AbstractHsmsAsynchronousSocketChannelFacade(
+	protected AbstractHsmsAsynchronousSocketChannelFacade(
 			AbstractHsmsCommunicatorConfig config,
 			AsynchronousSocketChannel channel) {
 		
 		this.config = config;
 		this.channel = channel;
-		
+	}
+	
+	protected void open() {
 		this.executorService.execute(() -> {
 			try {
 				this.taskSendMessage();
