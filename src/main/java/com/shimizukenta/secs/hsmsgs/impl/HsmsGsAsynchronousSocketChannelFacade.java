@@ -11,13 +11,24 @@ public class HsmsGsAsynchronousSocketChannelFacade extends AbstractHsmsAsynchron
 	
 	private final AbstractHsmsGsCommunicator communicator;
 	
-	public HsmsGsAsynchronousSocketChannelFacade(AbstractHsmsCommunicatorConfig config,
+	private HsmsGsAsynchronousSocketChannelFacade(AbstractHsmsCommunicatorConfig config,
 			AsynchronousSocketChannel channel,
 			AbstractHsmsGsCommunicator communicator) {
 		
 		super(config, channel);
-		
 		this.communicator = communicator;
+	}
+
+	public static HsmsGsAsynchronousSocketChannelFacade open(
+			AbstractHsmsCommunicatorConfig config,
+			AsynchronousSocketChannel channel,
+			AbstractHsmsGsCommunicator communicator) {
+		final HsmsGsAsynchronousSocketChannelFacade inst = new HsmsGsAsynchronousSocketChannelFacade(
+				config,
+				channel,
+				communicator);
+		inst.open();
+		return inst;
 	}
 
 	@Override

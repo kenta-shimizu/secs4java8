@@ -165,7 +165,7 @@ public abstract class AbstractHsmsGsCommunicator extends AbstractBaseCommunicato
 			throws InterruptedException {
 		
 		try (
-			HsmsGsAsynchronousSocketChannelFacade asyncChannel = new HsmsGsAsynchronousSocketChannelFacade(this.config, channel, this);	
+			HsmsGsAsynchronousSocketChannelFacade asyncChannel = HsmsGsAsynchronousSocketChannelFacade.open(this.config, channel, this);	
 				) {
 			
 			final SetProperty<AbstractHsmsGsSession> selectedSessions = SetProperty.newInstance();
