@@ -735,9 +735,9 @@ public abstract class AbstractHsmsAsynchronousSocketChannelFacade implements Clo
 					this.linktestResetFlag.setFalse();
 					
 					if (this.config.doLinktest().booleanValue()) {
-						this.linktestResetFlag.wait();
-					} else {
 						this.config.linktestTime().wait(this.linktestResetFlag);
+					} else {
+						this.linktestResetFlag.wait();
 					}
 					
 					if (this.linktestResetFlag.booleanValue()) {
