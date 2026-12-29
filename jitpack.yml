@@ -1,0 +1,8 @@
+jdk:
+  - openjdk8
+
+env:
+  MVNW_REPOURL: "https://apache.org"
+
+install:
+  - ./mvnw clean install -DskipTests
