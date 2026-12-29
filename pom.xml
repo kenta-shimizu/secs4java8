@@ -5,7 +5,7 @@
 
     <groupId>io.github.kenta-shimizu</groupId>
     <artifactId>secs4java8</artifactId>
-    <version>v5.0.2</version>
+    <version>v5.1</version>
     <packaging>jar</packaging>
 
     <properties>
