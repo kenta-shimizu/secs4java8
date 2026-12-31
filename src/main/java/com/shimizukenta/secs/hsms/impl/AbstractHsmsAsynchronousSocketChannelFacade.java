@@ -14,7 +14,6 @@ import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
@@ -37,6 +36,7 @@ import com.shimizukenta.secs.hsms.HsmsTimeoutT6Exception;
 import com.shimizukenta.secs.hsms.HsmsTimeoutT8Exception;
 import com.shimizukenta.secs.hsms.HsmsTooBigSendMessageException;
 import com.shimizukenta.secs.hsms.HsmsWaitReplyMessageException;
+import com.shimizukenta.secs.impl.DefaultExecutors;
 import com.shimizukenta.secs.local.property.BooleanProperty;
 import com.shimizukenta.secs.local.property.ChangeListener;
 import com.shimizukenta.secs.local.property.TimeoutAndUnit;
@@ -44,12 +44,8 @@ import com.shimizukenta.secs.local.property.TimeoutGettable;
 import com.shimizukenta.secs.secs2.Secs2BytesParseException;
 
 public abstract class AbstractHsmsAsynchronousSocketChannelFacade implements Closeable {
-
-	private final ExecutorService executorService = Executors.newCachedThreadPool(r -> {
-		Thread th = new Thread(r);
-		th.setDaemon(false);
-		return th;
-	});
+	
+	private final ExecutorService executorService = DefaultExecutors.newExecutorService();
 	
 	private final BooleanProperty shutdownProp = BooleanProperty.newInstance(false);
 	
