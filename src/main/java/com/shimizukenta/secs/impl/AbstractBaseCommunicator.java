@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -19,11 +18,7 @@ import com.shimizukenta.secs.local.property.TimeoutGettable;
 
 public abstract class AbstractBaseCommunicator implements OpenAndCloseable {
 	
-	private final ExecutorService execServ = Executors.newCachedThreadPool(r -> {
-		Thread th = new Thread(r);
-		th.setDaemon(true);
-		return th;
-	});
+	private final ExecutorService execServ = DefaultExecutors.newExecutorService();
 	
 	public ExecutorService executorService() {
 		return this.execServ;
